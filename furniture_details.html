@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReUse Hub - Furniture Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#a3f69c",
+                    "inverse-surface": "#303031",
+                    "on-primary-fixed-variant": "#005312",
+                    "on-secondary-fixed-variant": "#005318",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#2e7d32",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#acf4a4",
+                    "on-secondary-container": "#19722b",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e3e2e2",
+                    "on-tertiary-container": "#c8ffbf",
+                    "on-secondary-fixed": "#002105",
+                    "surface": "#fbf9f9",
+                    "tertiary": "#1f6223",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#002203",
+                    "inverse-on-surface": "#f2f0f0",
+                    "outline-variant": "#bfcaba",
+                    "primary-fixed-dim": "#88d982",
+                    "secondary": "#126d27",
+                    "on-background": "#1b1c1c",
+                    "tertiary-fixed-dim": "#91d78a",
+                    "surface-dim": "#dbdad9",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#fbf9f9",
+                    "surface-tint": "#1b6d24",
+                    "secondary-fixed": "#9ff79f",
+                    "tertiary-container": "#3a7b39",
+                    "surface-container": "#efeded",
+                    "surface-container-highest": "#e3e2e2",
+                    "on-surface": "#1b1c1c",
+                    "secondary-container": "#9cf49c",
+                    "outline": "#707a6c",
+                    "surface-container-low": "#f5f3f3",
+                    "on-primary-container": "#cbffc2",
+                    "inverse-primary": "#88d982",
+                    "secondary-fixed-dim": "#83da85",
+                    "primary": "#0d631b",
+                    "surface-container-high": "#e9e8e7",
+                    "on-tertiary-fixed-variant": "#0c5216",
+                    "surface-bright": "#fbf9f9",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#002204",
+                    "on-surface-variant": "#40493d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "container-max": "1200px",
+                    "sm": "12px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "xxl": "48px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-md": ["Noto Sans"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Noto Sans"],
+                    "title-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fbf9f9;
+            color: #1b1c1c;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .pagination-dot {
+            transition: all 0.3s ease;
+        }
+        .active-dot {
+            width: 24px;
+            background-color: #0d631b;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden pb-32">
+<!-- Top AppBar (from JSON - Task: Details screen = Back action, suppress main shell) -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-4 max-w-container-max mx-auto bg-surface dark:bg-surface-dim">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="text-headline-md-mobile font-headline-md-mobile font-bold text-primary dark:text-inverse-primary">Details</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface">share</span>
+</button>
+</header>
+<main class="max-w-container-max mx-auto md:px-margin-desktop">
+<div class="flex flex-col lg:grid lg:grid-cols-12 lg:gap-lg">
+<!-- Left Side: Image Gallery -->
+<section class="lg:col-span-7 relative">
+<div class="relative w-full aspect-[4/5] md:aspect-video lg:aspect-square overflow-hidden md:rounded-xl">
+<div class="flex h-full w-full overflow-x-auto snap-x snap-mandatory scrollbar-hide" id="gallery">
+<div class="flex-shrink-0 w-full h-full snap-center bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional studio photograph of a high-end minimalist mid-century modern oak sideboard. The furniture is displayed in a bright, airy gallery with white walls and soft natural lighting. The color palette is composed of warm wood tones, clean whites, and subtle green accents from a nearby potted plant. The mood is sophisticated and eco-conscious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4vRota3kqSgEkVv2KrOO_aUdhgf-TxLSSSHOScnay5Wqo1nGE7iJi34l4J5JqGYg3aTqwoDhXn0R0KUB_t2EtOGu1pnBE7uoT8PaCI7bZfJ8SsC1X-ebuJ0TWwvszgGrb1fcSb2fJSkI4xgOMKCFAfdIWmEEM0XOeHgHmTsIpLgSBrNI5USDT4A94Nujl6ijW6oFyJ4H7kbWmY_qWFqgtONrQnAU6B0rxqx09lwtRXYcabF6UpveZiA"/>
+</div>
+<div class="flex-shrink-0 w-full h-full snap-center bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A close-up detailed shot of the wood grain and brass handles of a premium second-hand oak cabinet. The lighting is soft and focused, highlighting the quality craftsmanship. The aesthetic is modern and professional, using a bright light-mode color scheme with high contrast. The image conveys a sense of trust and sustainability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCBlYyoIwAq5r2WSF5yWTYS34XFUq5WAk9WYrbItyPwmRm6BDB1qSZ-xQjtTioi_V5-IDdzRC3Gfx2-5EH6RYfBtf2jKJj9LZYcADYfnBSUl-VKfb41bmnkrmrGqtc5cEyYrM5fFosusSCbmKOI_0Jj44sbJzlAMeYMRn3y-mBs3JCXEFiIxRJsNVP6fJwWKMCwjG9yhKL1PZUNWShS-c35EqDW-KQLfSmYmJ5JaU_Wq-QJqUeg3CYQA"/>
+</div>
+</div>
+<!-- Pagination Dots -->
+<div class="absolute bottom-lg left-1/2 -translate-x-1/2 flex gap-xs bg-surface/40 backdrop-blur-md px-md py-xs rounded-full">
+<span class="pagination-dot active-dot h-1.5 rounded-full bg-primary"></span>
+<span class="pagination-dot w-1.5 h-1.5 rounded-full bg-on-surface-variant/30"></span>
+<span class="pagination-dot w-1.5 h-1.5 rounded-full bg-on-surface-variant/30"></span>
+</div>
+<!-- Favorite Button -->
+<button class="absolute top-md right-md w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg text-error hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+</section>
+<!-- Right Side: Content -->
+<section class="px-margin-mobile py-lg lg:col-span-5 lg:px-0">
+<div class="space-y-lg">
+<!-- Title & Badges -->
+<div class="space-y-xs">
+<div class="flex items-center gap-sm">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-lg text-label-md font-label-md">FURNITURE</span>
+<span class="flex items-center gap-xs text-primary font-bold text-label-md">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Condition: Like New
+                            </span>
+</div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-surface">Mid-Century Scandinavian Oak Sideboard</h2>
+</div>
+<!-- Description -->
+<div class="space-y-sm">
+<h3 class="text-title-lg font-title-lg text-on-surface">Description</h3>
+<p class="text-body-lg font-body-lg text-on-surface-variant leading-relaxed">
+                            A beautifully restored 1960s Scandinavian-inspired sideboard. Hand-crafted from solid oak with high-quality brass hardware. This piece has been meticulously cared for and features three deep drawers and two sliding compartments. Perfect for eco-conscious homes seeking a touch of timeless elegance. Minimalist design that fits perfectly in modern living spaces.
+                        </p>
+</div>
+<!-- Owner Profile Card -->
+<div class="p-lg bg-surface-container-low rounded-[24px] flex items-center justify-between group cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A portrait of a professional woman in her 30s with a friendly expression, set against a minimalist green and white blurred background. The style is modern, professional, and trustworthy, aligning with a high-end community-driven marketplace aesthetic. Soft, natural lighting creates a warm and approachable mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEosGeNb--laSYOv98j2HA4ffCT8Lf4Vqwm6tE207vphVN8eCBV68S_VnHoXqqXXS_I1v96cA9u1sW-VKPQNevO-lVdIVtfed4XgRkO9Yr4Z-XYr6GYStDI951fBqFW_fgVY9ymvfbgQjUw_9JBtT-0TdxwVzXDQVy-0_u4VF_OS0IA8PTENjgfSkl2Rix4alRt-BhdKjQSS2kiXrNcPVhk1QUPNiyWSI3-IxhTdxAwlYDDB4AnS7EZQ"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-xs">
+<span class="font-title-lg text-title-lg text-on-surface">Elena Rossi</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-lg font-label-lg text-on-surface">4.8</span>
+<span class="text-label-md font-label-md text-on-surface-variant">(124 reviews)</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<!-- Map Snippet -->
+<div class="space-y-sm">
+<h3 class="text-title-lg font-title-lg text-on-surface">Pickup Location</h3>
+<div class="w-full h-48 rounded-[24px] overflow-hidden relative border border-outline-variant">
+<div class="w-full h-full bg-surface-variant/30 flex items-center justify-center" data-location="Milan, Italy" style="">
+<img class="w-full h-full object-cover opacity-80" data-alt="A stylized minimalist map snippet of a residential neighborhood in Milan, Italy. The map uses a clean light-mode aesthetic with soft green park areas, light gray streets, and a single elegant pin drop icon in Primary Green. The design is modern, professional, and avoids clutter, prioritizing clarity and premium quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmPQXcDXorngVaBK_zrZD_NIVcr3uFPXceUiQa7Jram2wi1J0K_K3y2RJS8bRTqDUSM-LMbYeui1EKstGru3cIMKMK7dJ2wrRMgJqDrg5yqKZpJ37Bo0KdyFz9tApaAxXgEKA4RHjO16--VNRlPaa9JhqB98zXYtTfodlvigbBk2mffZADciRq9TcGxCVsMAWY1CaFkK0fwOO0gFqoGcpQStnRpZBBvcUj67dzriI00snZmOi2ZoF9jg"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-md left-md bg-white/90 backdrop-blur-sm px-md py-sm rounded-xl shadow-sm border border-outline-variant/30">
+<p class="text-label-lg font-label-lg text-on-surface">Approx. 2.4 km from you</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Buttons (Fixed Bottom Container) -->
+<div class="fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-xl border-t border-outline-variant/20 px-margin-mobile py-lg z-50 md:py-xl">
+<div class="max-w-container-max mx-auto flex gap-md">
+<!-- Chat Action -->
+<button onclick="window.location.href='chat.html'" class="flex-1 flex items-center justify-center gap-xs h-14 rounded-full border-2 border-primary text-primary font-title-lg text-title-lg hover:bg-primary/5 active:scale-95 transition-all">
+<span class="material-symbols-outlined">chat</span>
+<span class="hidden sm:inline">Chat</span>
+</button>
+<!-- Borrow Action -->
+<button onclick="window.location.href='pickup_scheduler.html'" class="flex-[1.5] flex items-center justify-center gap-xs h-14 rounded-full bg-secondary text-on-secondary font-title-lg text-title-lg shadow-lg hover:bg-secondary/90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Borrow</span>
+</button>
+<!-- Exchange Action -->
+<button onclick="window.location.href='pickup_scheduler.html'" class="flex-[1.5] flex items-center justify-center gap-xs h-14 rounded-full bg-primary text-on-primary font-title-lg text-title-lg shadow-lg hover:shadow-primary/20 active:scale-95 transition-all">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span>Exchange</span>
+</button>
+</div>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        const gallery = document.getElementById('gallery');
+        const dots = document.querySelectorAll('.pagination-dot');
+
+        gallery.addEventListener('scroll', () => {
+            const scrollIndex = Math.round(gallery.scrollLeft / gallery.clientWidth);
+            dots.forEach((dot, index) => {
+                if(index === scrollIndex) {
+                    dot.classList.add('active-dot', 'bg-primary');
+                    dot.classList.remove('w-1.5', 'bg-on-surface-variant/30');
+                } else {
+                    dot.classList.remove('active-dot', 'bg-primary');
+                    dot.classList.add('w-1.5', 'bg-on-surface-variant/30');
+                }
+            });
+        });
+    </script>
+<script src="assets/nav.js"></script></body></html>

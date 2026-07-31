@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Listing | ReUse Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Scrollbar for better UX */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bfcaba;
+            border-radius: 10px;
+        }
+        .segmented-control input:checked + label {
+            background-color: #9cf49c;
+            color: #002105;
+            font-weight: 600;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#a3f69c",
+                        "inverse-surface": "#303031",
+                        "on-primary-fixed-variant": "#005312",
+                        "on-secondary-fixed-variant": "#005318",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#2e7d32",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#acf4a4",
+                        "on-secondary-container": "#19722b",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e3e2e2",
+                        "on-tertiary-container": "#c8ffbf",
+                        "on-secondary-fixed": "#002105",
+                        "surface": "#fbf9f9",
+                        "tertiary": "#1f6223",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#002203",
+                        "inverse-on-surface": "#f2f0f0",
+                        "outline-variant": "#bfcaba",
+                        "primary-fixed-dim": "#88d982",
+                        "secondary": "#126d27",
+                        "on-background": "#1b1c1c",
+                        "tertiary-fixed-dim": "#91d78a",
+                        "surface-dim": "#dbdad9",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fbf9f9",
+                        "surface-tint": "#1b6d24",
+                        "secondary-fixed": "#9ff79f",
+                        "tertiary-container": "#3a7b39",
+                        "surface-container": "#efeded",
+                        "surface-container-highest": "#e3e2e2",
+                        "on-surface": "#1b1c1c",
+                        "secondary-container": "#9cf49c",
+                        "outline": "#707a6c",
+                        "surface-container-low": "#f5f3f3",
+                        "on-primary-container": "#cbffc2",
+                        "inverse-primary": "#88d982",
+                        "secondary-fixed-dim": "#83da85",
+                        "primary": "#0d631b",
+                        "surface-container-high": "#e9e8e7",
+                        "on-tertiary-fixed-variant": "#0c5216",
+                        "surface-bright": "#fbf9f9",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#002204",
+                        "on-surface-variant": "#40493d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "container-max": "1200px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xxl": "48px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Noto Sans"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Noto Sans"],
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed pb-24">
+<!-- Top AppBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-4 max-w-container-max mx-auto bg-surface dark:bg-surface-dim">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+</button>
+<h1 class="text-headline-md-mobile font-headline-md-mobile font-bold text-primary dark:text-inverse-primary">ReUse Hub</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-3xl mx-auto px-margin-mobile pt-4">
+<!-- Header Text -->
+<div class="mb-8">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">Create New Listing</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Share your furniture with the community and support sustainability.</p>
+</div>
+<form action="#" class="space-y-8" method="POST">
+<!-- Upload Images Area -->
+<div class="group relative flex flex-col items-center justify-center w-full min-h-[240px] border-2 border-dashed border-outline-variant bg-surface-container-low rounded-[24px] cursor-pointer hover:border-primary hover:bg-surface-container transition-all duration-300">
+<input accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" multiple="" type="file"/>
+<div class="flex flex-col items-center text-center p-6">
+<div class="w-14 h-14 bg-secondary-container rounded-full flex items-center justify-center mb-4 text-on-secondary-container">
+<span class="material-symbols-outlined text-[32px]">add_a_photo</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Upload furniture photos</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Drag and drop or click to browse. High-quality images increase your chances of a quick match.</p>
+<div class="mt-4 flex gap-2">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-label-md text-on-surface-variant">JPG, PNG</span>
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-label-md text-on-surface-variant">Max 10MB</span>
+</div>
+</div>
+</div>
+<!-- Form Fields Cluster -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Title -->
+<div class="md:col-span-2">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="title">Listing Title</label>
+<input class="w-full px-4 py-4 rounded-xl border border-outline bg-surface focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-outline" id="title" placeholder="e.g. Mid-Century Modern Oak Coffee Table" type="text"/>
+</div>
+<!-- Category -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="category">Category</label>
+<div class="relative">
+<select class="w-full appearance-none px-4 py-4 rounded-xl border border-outline bg-surface focus:ring-2 focus:ring-primary focus:border-primary transition-all" id="category">
+<option value="">Select Category</option>
+<option value="living-room">Living Room</option>
+<option value="bedroom">Bedroom</option>
+<option value="office">Office</option>
+<option value="kitchen">Kitchen & Dining</option>
+<option value="outdoor">Outdoor</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-on-surface-variant">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Location -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="location">Location</label>
+<div class="relative">
+<input class="w-full px-4 py-4 pl-12 rounded-xl border border-outline bg-surface focus:ring-2 focus:ring-primary focus:border-primary transition-all" id="location" placeholder="City or Neighborhood" type="text"/>
+<div class="absolute inset-y-0 left-0 flex items-center pl-4 text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="md:col-span-2">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="description">Description</label>
+<textarea class="w-full px-4 py-4 rounded-xl border border-outline bg-surface focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-outline" id="description" placeholder="Describe the item's history, dimensions, and any unique features..." rows="5"></textarea>
+</div>
+<!-- Condition (Segmented Control) -->
+<div class="md:col-span-2">
+<label class="block font-label-lg text-label-lg text-on-surface mb-3">Condition</label>
+<div class="segmented-control flex p-1 bg-surface-container-high rounded-2xl overflow-hidden gap-1">
+<input checked="" class="hidden" id="cond-new" name="condition" type="radio"/>
+<label class="flex-1 text-center py-3 rounded-xl cursor-pointer transition-all font-body-md text-on-surface-variant" for="cond-new">New</label>
+<input class="hidden" id="cond-likenew" name="condition" type="radio"/>
+<label class="flex-1 text-center py-3 rounded-xl cursor-pointer transition-all font-body-md text-on-surface-variant" for="cond-likenew">Like New</label>
+<input class="hidden" id="cond-good" name="condition" type="radio"/>
+<label class="flex-1 text-center py-3 rounded-xl cursor-pointer transition-all font-body-md text-on-surface-variant" for="cond-good">Good</label>
+<input class="hidden" id="cond-fair" name="condition" type="radio"/>
+<label class="flex-1 text-center py-3 rounded-xl cursor-pointer transition-all font-body-md text-on-surface-variant" for="cond-fair">Fair</label>
+</div>
+</div>
+<!-- Availability (Toggle Buttons) -->
+<div class="md:col-span-2">
+<label class="block font-label-lg text-label-lg text-on-surface mb-3">Availability Type</label>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center justify-center p-4 rounded-2xl border border-outline-variant bg-surface hover:border-primary hover:bg-primary-container/10 transition-all group" type="button">
+<span class="material-symbols-outlined text-primary mb-1">handshake</span>
+<span class="font-label-md text-label-md text-on-surface">Lend</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-2xl border border-outline-variant bg-surface hover:border-primary hover:bg-primary-container/10 transition-all group" type="button">
+<span class="material-symbols-outlined text-primary mb-1">shopping_bag</span>
+<span class="font-label-md text-label-md text-on-surface">Borrow</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-primary bg-primary-container/10 transition-all group" type="button">
+<span class="material-symbols-outlined text-primary mb-1" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+<span class="font-label-md text-label-md text-on-primary-container font-bold">Donate</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-6">
+<button onclick="event.preventDefault(); this.innerHTML='<span class=\'material-symbols-outlined animate-spin\'>progress_activity</span> Publishing...'; setTimeout(() => window.location.href='my_listings.html', 900);" class="w-full py-5 bg-primary text-on-primary font-title-lg text-title-lg rounded-full shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all duration-200 flex items-center justify-center gap-3" type="submit">
+<span class="material-symbols-outlined">publish</span>
+                    Submit Listing
+                </button>
+<p class="text-center mt-4 font-body-md text-body-md text-on-surface-variant px-6">
+                    By submitting, you agree to our <a class="text-primary font-medium underline decoration-primary/30" href="#">Community Guidelines</a> for furniture reuse.
+                </p>
+</div>
+</form>
+</main>
+<!-- Bottom Navigation Bar (Active on 'Add') -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-container-low shadow-[0_-4px_12px_rgba(0,0,0,0.04)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/20 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/20 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-label-md font-label-md">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container dark:bg-primary-container dark:text-on-primary-container rounded-full px-4 py-1 Active: scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="text-label-md font-label-md">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/20 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="text-label-md font-label-md">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/20 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction logic for Segmented Control
+        const labels = document.querySelectorAll('.segmented-control label');
+        const inputs = document.querySelectorAll('.segmented-control input');
+
+        inputs.forEach((input, index) => {
+            input.addEventListener('change', () => {
+                labels.forEach(l => l.classList.remove('font-bold'));
+                if(input.checked) {
+                    labels[index].classList.add('font-bold');
+                }
+            });
+        });
+
+        // Add Button selection logic (visual only for mockup)
+        const availabilityButtons = document.querySelectorAll('button[type="button"]');
+        availabilityButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                availabilityButtons.forEach(b => {
+                    b.classList.remove('border-2', 'border-primary', 'bg-primary-container/10');
+                    b.classList.add('border', 'border-outline-variant', 'bg-surface');
+                    const span = b.querySelector('.font-bold');
+                    if(span) span.classList.remove('font-bold', 'text-on-primary-container');
+                });
+                btn.classList.add('border-2', 'border-primary', 'bg-primary-container/10');
+                btn.classList.remove('border', 'border-outline-variant', 'bg-surface');
+                const label = btn.querySelector('.text-label-md');
+                label.classList.add('font-bold', 'text-on-primary-container');
+            });
+        });
+    </script>
+<script src="assets/nav.js"></script></body></html>

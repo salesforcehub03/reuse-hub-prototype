@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReUse Hub | Ratings & Reviews</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#a3f69c",
+                    "inverse-surface": "#303031",
+                    "on-primary-fixed-variant": "#005312",
+                    "on-secondary-fixed-variant": "#005318",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#2e7d32",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#acf4a4",
+                    "on-secondary-container": "#19722b",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e3e2e2",
+                    "on-tertiary-container": "#c8ffbf",
+                    "on-secondary-fixed": "#002105",
+                    "surface": "#fbf9f9",
+                    "tertiary": "#1f6223",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#002203",
+                    "inverse-on-surface": "#f2f0f0",
+                    "outline-variant": "#bfcaba",
+                    "primary-fixed-dim": "#88d982",
+                    "secondary": "#126d27",
+                    "on-background": "#1b1c1c",
+                    "tertiary-fixed-dim": "#91d78a",
+                    "surface-dim": "#dbdad9",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#fbf9f9",
+                    "surface-tint": "#1b6d24",
+                    "secondary-fixed": "#9ff79f",
+                    "tertiary-container": "#3a7b39",
+                    "surface-container": "#efeded",
+                    "surface-container-highest": "#e3e2e2",
+                    "on-surface": "#1b1c1c",
+                    "secondary-container": "#9cf49c",
+                    "outline": "#707a6c",
+                    "surface-container-low": "#f5f3f3",
+                    "on-primary-container": "#cbffc2",
+                    "inverse-primary": "#88d982",
+                    "secondary-fixed-dim": "#83da85",
+                    "primary": "#0d631b",
+                    "surface-container-high": "#e9e8e7",
+                    "on-tertiary-fixed-variant": "#0c5216",
+                    "surface-bright": "#fbf9f9",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#002204",
+                    "on-surface-variant": "#40493d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "container-max": "1200px",
+                    "sm": "12px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "xxl": "48px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-md": ["Noto Sans"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Noto Sans"],
+                    "title-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fbf9f9;
+            color: #1b1c1c;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bfcaba;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden pb-24">
+<!-- Top Navigation -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-4 max-w-container-max mx-auto bg-surface dark:bg-surface-dim">
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity p-1 active:scale-98 transition-all">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="text-headline-md-mobile font-headline-md-mobile font-bold text-primary dark:text-inverse-primary">ReUse Hub</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="hover:opacity-80 transition-opacity p-1 active:scale-98 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-lg space-y-xl">
+<!-- Ratings Overview Card -->
+<section class="bg-surface-container-low rounded-[24px] p-lg md:p-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] grid grid-cols-1 md:grid-cols-12 gap-xl items-center">
+<div class="md:col-span-4 text-center md:text-left space-y-sm">
+<h2 class="font-title-lg text-title-lg text-on-surface">Community Trust</h2>
+<div class="flex flex-col items-center md:items-start">
+<span class="text-[64px] font-display-lg leading-none text-primary">4.8</span>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-primary fill-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary fill-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary fill-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary fill-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0.8;">star_half</span>
+<span class="ml-2 font-label-lg text-label-lg text-outline">128 Reviews</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-5 space-y-xs">
+<!-- Progress Bars for Ratings -->
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md w-4">5</span>
+<div class="flex-1 h-3 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md w-4">4</span>
+<div class="flex-1 h-3 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 10%"></div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md w-4">3</span>
+<div class="flex-1 h-3 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 3%"></div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md w-4">2</span>
+<div class="flex-1 h-3 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 1%"></div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md w-4">1</span>
+<div class="flex-1 h-3 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 1%"></div>
+</div>
+</div>
+</div>
+<div class="md:col-span-3 flex justify-center md:justify-end">
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-xl py-lg rounded-full shadow-lg hover:bg-primary-container transition-all active:scale-95 min-h-[56px] flex items-center gap-sm" onclick="document.getElementById('review-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined" data-icon="rate_review">rate_review</span>
+                    Leave a Review
+                </button>
+</div>
+</section>
+<!-- Reviews List (Bento-ish Layout) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Review 1 -->
+<div class="bg-surface p-lg rounded-[24px] border border-outline-variant hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait photo of a professional-looking woman in her 30s with a warm smile, set against a blurred background of a modern sunlit living room. The lighting is natural and soft, emphasizing a trustworthy and community-focused atmosphere. The overall style is clean and premium, consistent with a high-end sustainable brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtUpuG0zz8E5o9G9wDk7DB9Zo4bsMSJDeuxNij2vnHBGu4JQ5qhQRl0VFWZ4rccv6rqUPCPhDGzgxi56HonNR0avZ6dlzNZku-zQOAF2A49bTdieMDNhfOJGTbuF_D0Vb8HsJjt_S8jjqsOPABZBi58NXOSy4gZKilFhyQOxkCpbVQjHDhZ8bZr66ZIwq4uLKx5NZMUQK7G8xO37Yqz933eJRNB_VjKeu1abHmzocNIa-Uv4y2MKRWqg"/>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg flex items-center gap-1">
+                                Sarah Jenkins
+                                <span class="material-symbols-outlined text-[16px] text-primary fill-icon" title="Verified Buyer">verified</span>
+</h3>
+<span class="text-label-md text-outline">2 days ago</span>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                    The mid-century dresser I found was in even better condition than described. The seller was incredibly professional and the community verification gave me so much peace of mind for a large purchase.
+                </p>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface p-lg rounded-[24px] border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-quality profile picture of a young man with glasses, smiling confidently. He is in a clean, minimalist environment with soft, ambient lighting. The color palette features neutral tones with a hint of green, reflecting the brand's commitment to sustainability and quality curation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrIS0riOWOTGWkdhKIXj1IhpRtP3BPIHPU8oH8VyD83lQlQhbFCEVPi7ahyu9vyP5SJ9ZLOWViMzxve7NGXo0aCUOOvUzckrJuAr8VmOp0bzs8Hs84h11x92xEWrBq6nX_OulsUPdV3ptC0JyUEhRe6ICHnr6fWxl3PJaNJvz360oQuYRjyrPZ6pYskfM27ZeuRLMhUBZ85y24tsmTjymS8U6xz5VhOVXFAhQKM_7Vy4Ia_icTHKqYKg"/>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg">Marcus Thorne</h3>
+<span class="text-label-md text-outline">1 week ago</span>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] text-outline-variant">star</span>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                    Great platform. I love that it focuses on quality furniture rather than just random junk. Delivery coordination was a bit tricky but the item itself is stunning.
+                </p>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface p-lg rounded-[24px] border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sophisticated headshot of an older gentleman with gray hair, looking kind and approachable. The background is a clean, bright studio setting. The image exudes trust and stability, aligning with the professional minimalism of the ReUse Hub design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7zfNoaDsHPeuBLOwx8zBd_5C0_ssoDaYSs5RZCes_2NlX-KhvYp4_KJEPut97DMqo-8JDRNZuBQocmEKINFPGaEJ7NFwizUnTL6QEGKDPefpNJuowUTcYXp58uyFxkQRvMAqxt8ZRWphBNrgoVZeSqEcgf3_16Hzig7NiqEwYGJbzBtjMrvuVDhtrJ4Vn8si32LwDhR7JINOQfjxHtxWtCII_qHQZWjL_u9gIlZ_nNM_ZoRN4ri8ERQ"/>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg">Elena Rodriguez</h3>
+<span class="text-label-md text-outline">Oct 12, 2023</span>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                    Absolutely thrilled with my purchase. The ReUse Hub inspection process is top-notch. I've recommended this to all my friends who are looking to furnish sustainably.
+                </p>
+</div>
+<!-- Review 4 -->
+<div class="bg-surface p-lg rounded-[24px] border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A modern profile avatar of a creative professional woman in a bright, airy architectural office. The lighting is vibrant and high-key, highlighting her friendly expression. The aesthetic is upscale and modern, using the primary and secondary greens of the design system in the environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXc0yaP7cQwphAlIHvLSbO4MvYxAE8vodvjdQkTvaiqN_-t0WLK43fLuL9U3V0JVE5L0Oa0rpJvmt1zuaLO1lroEjAMeGYDae_KEvmV6xmzpfG35K5Meml3NoS9fMT-BS4ugTiXtZi7Nd6OVbwHzIZKh8V82dwuSWt8RvFVHSbOgaWs67UdqZKK9PriOgCiex4AXFY7OWt_l6goCf5gcPo9zhcTPvRGUK3CnENywySNmIRCnj11KK7WQ"/>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg flex items-center gap-1">
+                                Jordan Smith
+                                <span class="material-symbols-outlined text-[16px] text-primary fill-icon" title="Verified Buyer">verified</span>
+</h3>
+<span class="text-label-md text-outline">Oct 05, 2023</span>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] fill-icon">star</span>
+<span class="material-symbols-outlined text-[20px] text-outline-variant">star_half</span>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                    Excellent experience. The app interface is beautiful and making a purchase was seamless. The furniture quality exceeds what you find on other marketplaces.
+                </p>
+</div>
+</section>
+<!-- Trust Indicator Section -->
+<section class="bg-primary-container text-on-primary-container p-xl rounded-[32px] flex flex-col md:flex-row items-center gap-xl relative overflow-hidden">
+<div class="relative z-10 flex-1 space-y-md">
+<h2 class="font-headline-lg text-headline-lg">Every review is verified.</h2>
+<p class="font-body-lg text-body-lg opacity-90 max-w-xl">
+                    We ensure all feedback comes from real users who have completed transactions, maintaining our high standard of community trust and curation.
+                </p>
+</div>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-[120px] opacity-20" data-icon="shield_with_heart">shield_with_heart</span>
+</div>
+<!-- Decorative background element -->
+<div class="absolute -right-10 -bottom-10 w-64 h-64 bg-secondary rounded-full blur-3xl opacity-20"></div>
+</section>
+</main>
+<!-- Modal for Review (Hidden by default) -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center hidden" id="review-modal">
+<div class="absolute inset-0 bg-inverse-surface/30 backdrop-blur-sm" onclick="this.parentElement.classList.add('hidden')"></div>
+<div class="relative bg-surface w-[90%] max-w-lg rounded-[32px] p-xl shadow-2xl space-y-lg animate-in fade-in zoom-in duration-300">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Share Your Experience</h3>
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors" onclick="document.getElementById('review-modal').classList.add('hidden')">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="space-y-md">
+<div>
+<label class="font-label-lg text-label-lg mb-2 block">Your Rating</label>
+<div class="flex gap-2 text-outline-variant" id="rating-stars">
+<button class="material-symbols-outlined text-4xl hover:text-primary transition-colors cursor-pointer" data-icon="star" onclick="setRating(1)">star</button>
+<button class="material-symbols-outlined text-4xl hover:text-primary transition-colors cursor-pointer" data-icon="star" onclick="setRating(2)">star</button>
+<button class="material-symbols-outlined text-4xl hover:text-primary transition-colors cursor-pointer" data-icon="star" onclick="setRating(3)">star</button>
+<button class="material-symbols-outlined text-4xl hover:text-primary transition-colors cursor-pointer" data-icon="star" onclick="setRating(4)">star</button>
+<button class="material-symbols-outlined text-4xl hover:text-primary transition-colors cursor-pointer" data-icon="star" onclick="setRating(5)">star</button>
+</div>
+</div>
+<div>
+<label class="font-label-lg text-label-lg mb-2 block">Tell us more</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl p-md font-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="How was your experience with the seller and the furniture?" rows="4"></textarea>
+</div>
+<div class="flex items-center gap-sm p-sm bg-surface-container-high rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<p class="text-label-md text-on-surface-variant">Your review will be shared with the community after verification.</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 py-lg border border-outline-variant rounded-full font-label-lg text-label-lg hover:bg-surface-variant transition-all" onclick="document.getElementById('review-modal').classList.add('hidden')">Cancel</button>
+<button class="flex-1 py-lg bg-primary text-on-primary rounded-full font-label-lg text-label-lg shadow-lg hover:shadow-primary/20 transition-all active:scale-95">Post Review</button>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-container-low shadow-[0_-4px_12px_rgba(0,0,0,0.04)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/20 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/20 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-label-md font-label-md">Search</span>
+</a>
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-3xl" data-icon="add_circle">add_circle</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/20 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="text-label-md font-label-md">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container dark:bg-primary-container dark:text-on-primary-container rounded-full px-4 py-1 Active: scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined fill-icon" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function setRating(count) {
+            const stars = document.querySelectorAll('#rating-stars button');
+            stars.forEach((star, index) => {
+                if (index < count) {
+                    star.classList.add('text-primary');
+                    star.classList.remove('text-outline-variant');
+                    star.style.fontVariationSettings = "'FILL' 1";
+                } else {
+                    star.classList.remove('text-primary');
+                    star.classList.add('text-outline-variant');
+                    star.style.fontVariationSettings = "'FILL' 0";
+                }
+            });
+        }
+    </script>
+<script src="assets/nav.js"></script></body></html>

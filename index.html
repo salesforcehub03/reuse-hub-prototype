@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ReUse Hub — Sustainable Marketplace</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    background: #f6f8f5;
+    color: #1c2417;
+  }
+  header {
+    padding: 48px 24px 32px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 800;
+    color: #1a5d1a;
+  }
+  header p {
+    margin: 0;
+    color: #55635a;
+    font-size: 15px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 64px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+  .thumb {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #eef1ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .thumb.placeholder {
+    color: #9aa79a;
+    font-size: 13px;
+  }
+  .label {
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  footer {
+    text-align: center;
+    padding-bottom: 40px;
+    color: #9aa79a;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🌿 ReUse Hub</h1>
+    <p>Sustainable Marketplace — a connected, clickable prototype</p>
+    <a href="splash_screen_1.html" style="display:inline-block;margin-top:20px;padding:14px 32px;background:#0d631b;color:#fff;text-decoration:none;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(13,99,27,0.25);">
+      ▶ Start Prototype
+    </a>
+    <p style="margin-top:14px;font-size:13px;color:#9aa79a;">or jump straight to any screen below</p>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>Built with Google Stitch</footer>
+
+  <script>
+    const screens = [
+      { file: "splash_screen_1.html", label: "Splash Screen 1" },
+      { file: "splash_screen_2.html", label: "Splash Screen 2" },
+      { file: "login.html", label: "Login" },
+      { file: "home.html", label: "Home" },
+      { file: "search_filters.html", label: "Search & Filters" },
+      { file: "furniture_details.html", label: "Furniture Details" },
+      { file: "add_furniture.html", label: "Add Furniture" },
+      { file: "my_listings.html", label: "My Listings" },
+      { file: "favorites.html", label: "Favorites" },
+      { file: "chat.html", label: "Chat" },
+      { file: "pickup_scheduler.html", label: "Pickup Scheduler" },
+      { file: "notifications.html", label: "Notifications" },
+      { file: "ratings_reviews.html", label: "Ratings & Reviews" },
+      { file: "profile.html", label: "Profile" },
+    ];
+
+    const grid = document.getElementById("grid");
+    screens.forEach(s => {
+      const a = document.createElement("a");
+      a.href = s.file;
+      a.className = "card";
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+      const img = document.createElement("img");
+      img.src = "screens/" + s.file.replace(".html", ".png");
+      img.alt = s.label;
+      img.onerror = () => {
+        thumb.classList.add("placeholder");
+        thumb.textContent = "No preview";
+        img.remove();
+      };
+      thumb.appendChild(img);
+
+      const label = document.createElement("div");
+      label.className = "label";
+      label.textContent = s.label;
+
+      a.appendChild(thumb);
+      a.appendChild(label);
+      grid.appendChild(a);
+    });
+  </script>
+</body>
+</html>

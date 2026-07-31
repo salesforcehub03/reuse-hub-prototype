@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReUse Hub | Messages</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for chat area */
+        .chat-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #e3e2e2;
+            border-radius: 10px;
+        }
+        /* Message bubble animations */
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-message {
+            animation: slideInUp 0.3s ease-out forwards;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#a3f69c",
+                        "inverse-surface": "#303031",
+                        "on-primary-fixed-variant": "#005312",
+                        "on-secondary-fixed-variant": "#005318",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#2e7d32",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#acf4a4",
+                        "on-secondary-container": "#19722b",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e3e2e2",
+                        "on-tertiary-container": "#c8ffbf",
+                        "on-secondary-fixed": "#002105",
+                        "surface": "#fbf9f9",
+                        "tertiary": "#1f6223",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#002203",
+                        "inverse-on-surface": "#f2f0f0",
+                        "outline-variant": "#bfcaba",
+                        "primary-fixed-dim": "#88d982",
+                        "secondary": "#126d27",
+                        "on-background": "#1b1c1c",
+                        "tertiary-fixed-dim": "#91d78a",
+                        "surface-dim": "#dbdad9",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fbf9f9",
+                        "surface-tint": "#1b6d24",
+                        "secondary-fixed": "#9ff79f",
+                        "tertiary-container": "#3a7b39",
+                        "surface-container": "#efeded",
+                        "surface-container-highest": "#e3e2e2",
+                        "on-surface": "#1b1c1c",
+                        "secondary-container": "#9cf49c",
+                        "outline": "#707a6c",
+                        "surface-container-low": "#f5f3f3",
+                        "on-primary-container": "#cbffc2",
+                        "inverse-primary": "#88d982",
+                        "secondary-fixed-dim": "#83da85",
+                        "primary": "#0d631b",
+                        "surface-container-high": "#e9e8e7",
+                        "on-tertiary-fixed-variant": "#0c5216",
+                        "surface-bright": "#fbf9f9",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#002204",
+                        "on-surface-variant": "#40493d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "xxl": "24px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "container-max": "1200px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xxl": "48px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Noto Sans"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Noto Sans"],
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- Top AppBar (Mobile Style - Transactional/Sub-page suppression of main nav logic) -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-4 py-4 bg-surface dark:bg-surface-dim shadow-sm md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly young woman with a warm smile, photographed in soft, natural morning light against a blurred background of a sustainable workshop. Her attire is professional yet casual, fitting the eco-conscious brand's premium and approachable aesthetic. The lighting is bright and clean, emphasizing trust and high-end curation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDob2eqnGQ0lr6RNrEJlIsvL1y4iw8TX6uuc4QzkKD0uLqQqjf6a9VXDoUpz8Uy8EswwWGIoM_GqpWdSM1P5yAv5zJnjHOsWEAQDQTJuVSkbCcn3i9LRhBScWbD_d9In86PXCkNHfb_gh1kztAllzhW763Zq4R6Bv1d8BQe1TsGaSzylnpeQ_DEIS7sc7eNjBS68AGrLqyCcfKQKhBJWik8iY5folgQvMWXYevhexIMu1VgpFn0QHGmjQ"/>
+</div>
+<div>
+<h1 class="font-title-lg text-body-lg font-bold leading-tight">Sarah Miller</h1>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-label-md text-on-surface-variant">Active now</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface">call</span>
+</button>
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Item Preview Panel (Fixed Sticky under Header) -->
+<div class="bg-surface-container-low px-4 py-3 flex items-center justify-between border-b border-surface-variant/30 md:px-margin-desktop">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A beautifully restored mid-century modern oak sideboard with clean lines and tapered legs, presented in a minimalist, sun-drenched gallery setting. The wood grain is rich and detailed, captured with high-contrast, premium photography styles. The background is a soft, off-white gallery wall that enhances the furniture's high-quality, sustainable craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOFFNKR-Mq2IzPdDnforulcEiPt2GJBiNhQnp1BlQ2rMtyQJS0RTqqHq88CY1MFomm17QzF_so8D9yAemaF8kaY980s9SO-N3O4kcWnvIK7MTGjZX88H4UtmOygi_dXZtYb385iCKfqtmI9ifboECIB1rrE23_ys5uyZ_5OqrcjIkJiCsM7q_-A3XWmToWF65ftgMpcWsubTOdC3pxN0DspvIQDa_RbRK9E480nno4l9a2ilgiz3jjwg"/>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant font-medium">Interested in</p>
+<h2 class="font-title-lg text-body-lg font-bold">Mid-Century Oak Sideboard</h2>
+<p class="text-primary font-bold">$450.00</p>
+</div>
+</div>
+<button class="px-4 py-2 bg-on-surface text-surface rounded-full text-label-md font-bold hover:opacity-90 transition-opacity">
+            View Details
+        </button>
+</div>
+<!-- Main Chat Canvas -->
+<main class="flex-grow overflow-y-auto chat-scroll px-4 py-6 space-y-6 md:px-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Date Separator -->
+<div class="flex justify-center">
+<span class="bg-surface-container-high px-4 py-1 rounded-full text-label-md text-on-surface-variant">Monday, Oct 23</span>
+</div>
+<!-- Received Message -->
+<div class="flex flex-col items-start space-y-1 max-w-[85%] md:max-w-[70%] animate-message">
+<div class="bg-surface-container-highest text-on-surface px-4 py-3 rounded-xxl rounded-bl-none shadow-sm">
+<p class="text-body-md">Hi! I saw your listing for the oak sideboard. Is it still available for pickup this week?</p>
+</div>
+<span class="text-[10px] text-on-surface-variant ml-2">10:42 AM</span>
+</div>
+<!-- Sent Message -->
+<div class="flex flex-col items-end space-y-1 ml-auto max-w-[85%] md:max-w-[70%] animate-message" style="animation-delay: 0.1s;">
+<div class="bg-primary text-on-primary px-4 py-3 rounded-xxl rounded-br-none shadow-md">
+<p class="text-body-md">Hello Sarah! Yes, it is. I've had a few inquiries but no one has committed yet. It's in beautiful condition.</p>
+</div>
+<span class="text-[10px] text-on-surface-variant mr-2">10:45 AM • Read</span>
+</div>
+<!-- Received Message -->
+<div class="flex flex-col items-start space-y-1 max-w-[85%] md:max-w-[70%] animate-message" style="animation-delay: 0.2s;">
+<div class="bg-surface-container-highest text-on-surface px-4 py-3 rounded-xxl rounded-bl-none shadow-sm">
+<p class="text-body-md">That's great to hear! Would you mind sharing a few more close-up photos of the surface? Just want to check the finish detail.</p>
+</div>
+<span class="text-[10px] text-on-surface-variant ml-2">10:46 AM</span>
+</div>
+<!-- System Message / Transaction Prompt -->
+<div class="bg-tertiary-container/20 border border-tertiary/20 rounded-xl p-4 flex gap-4 animate-message" style="animation-delay: 0.3s;">
+<div class="p-2 bg-tertiary-container rounded-full h-fit">
+<span class="material-symbols-outlined text-on-tertiary-container fill-icon">verified_user</span>
+</div>
+<div>
+<p class="text-label-lg font-bold text-tertiary">Safe Exchange Tip</p>
+<p class="text-body-md text-on-surface-variant">Always meet in a public place for transactions. You can use our built-in 'Discuss Pickup' tool to finalize the details safely.</p>
+</div>
+</div>
+<!-- Sent Message with Image Placeholder -->
+<div class="flex flex-col items-end space-y-1 ml-auto max-w-[85%] md:max-w-[70%] animate-message" style="animation-delay: 0.4s;">
+<div class="bg-primary text-on-primary p-1 rounded-xxl rounded-br-none shadow-md">
+<div class="w-full aspect-square rounded-xl overflow-hidden mb-1">
+<img class="w-full h-full object-cover" data-alt="A high-resolution, extreme close-up of the wood grain on a vintage oak sideboard. The image highlights the beautiful natural patterns, the warm honey-toned varnish, and the impeccable restored condition of the wood. The lighting is sharp and professional, showcasing the premium quality and texture of the sustainable furniture piece." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7cVninlMiZmLuEkwXyUlCDs22U2H4L79CllYKd3FyZGHDbwVakKvWlaLRWJHZY6TUg4G9H7TXfh1usob5oF0HgKbqu1SlnvRdrBT3m_gNFebGTezB9xwZyQl8jEG7ZBweBebqXyefe8CcvMAsmavIiTN9_Cbz-fmBGufdOyD08R_1XLnyp_fa-viOBOqKg1tHkWfg5xJnK46AH5L2tzweQXdxtS5FPe9WZE13pojcQaeQFbVZUN790Q"/>
+</div>
+<p class="text-body-md px-3 py-2">Here is a close-up of the grain. It's quite flawless!</p>
+</div>
+<span class="text-[10px] text-on-surface-variant mr-2">10:50 AM • Read</span>
+</div>
+</main>
+<!-- Message Input Area -->
+<footer class="bg-surface p-4 pb-8 md:pb-4 border-t border-surface-variant/20 sticky bottom-0">
+<div class="max-w-container-max mx-auto">
+<!-- Action Quick Bar -->
+<div class="flex gap-3 mb-3">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors text-label-md">
+<span class="material-symbols-outlined text-primary text-sm">calendar_month</span>
+<span>Discuss Pickup</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors text-label-md">
+<span class="material-symbols-outlined text-primary text-sm">payments</span>
+<span>Make Offer</span>
+</button>
+</div>
+<!-- Input Container -->
+<div class="flex items-end gap-3">
+<div class="flex items-center gap-1 mb-1">
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">image</span>
+</button>
+</div>
+<div class="flex-grow bg-surface-container-low rounded-[28px] px-4 py-2 flex items-end border border-transparent focus-within:border-primary transition-all shadow-inner">
+<textarea class="flex-grow bg-transparent border-none focus:ring-0 resize-none py-1.5 text-body-md max-h-32" id="chat-input" oninput="this.style.height = '';this.style.height = this.scrollHeight + 'px'" placeholder="Message Sarah..." rows="1"></textarea>
+<button class="mb-1 ml-2 w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center hover:shadow-lg active:scale-95 transition-all">
+<span class="material-symbols-outlined fill-icon">send</span>
+</button>
+</div>
+</div>
+</div>
+</footer>
+<!-- FAB Suppression: Context is Chat Task-Focused, Nav Shell also suppressed as per logic for sub-pages -->
+<script>
+        // Auto-scroll to bottom of chat on load
+        window.onload = () => {
+            const chatMain = document.querySelector('main');
+            chatMain.scrollTop = chatMain.scrollHeight;
+        };
+
+        // Micro-interaction for the input field
+        const input = document.getElementById('chat-input');
+        input.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                // Placeholder for sending logic
+                console.log('Message sent:', this.value);
+                this.value = '';
+                this.style.height = 'auto';
+            }
+        });
+    </script>
+<script src="assets/nav.js"></script></body></html>

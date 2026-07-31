@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReUse Hub - Sustainable Furniture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500&family=Noto+Sans:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#a3f69c",
+                        "inverse-surface": "#303031",
+                        "on-primary-fixed-variant": "#005312",
+                        "on-secondary-fixed-variant": "#005318",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#2e7d32",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#acf4a4",
+                        "on-secondary-container": "#19722b",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e3e2e2",
+                        "on-tertiary-container": "#c8ffbf",
+                        "on-secondary-fixed": "#002105",
+                        "surface": "#fbf9f9",
+                        "tertiary": "#1f6223",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#002203",
+                        "inverse-on-surface": "#f2f0f0",
+                        "outline-variant": "#bfcaba",
+                        "primary-fixed-dim": "#88d982",
+                        "secondary": "#126d27",
+                        "on-background": "#1b1c1c",
+                        "tertiary-fixed-dim": "#91d78a",
+                        "surface-dim": "#dbdad9",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fbf9f9",
+                        "surface-tint": "#1b6d24",
+                        "secondary-fixed": "#9ff79f",
+                        "tertiary-container": "#3a7b39",
+                        "surface-container": "#efeded",
+                        "surface-container-highest": "#e3e2e2",
+                        "on-surface": "#1b1c1c",
+                        "secondary-container": "#9cf49c",
+                        "outline": "#707a6c",
+                        "surface-container-low": "#f5f3f3",
+                        "on-primary-container": "#cbffc2",
+                        "inverse-primary": "#88d982",
+                        "secondary-fixed-dim": "#83da85",
+                        "primary": "#0d631b",
+                        "surface-container-high": "#e9e8e7",
+                        "on-tertiary-fixed-variant": "#0c5216",
+                        "surface-bright": "#fbf9f9",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#002204",
+                        "on-surface-variant": "#40493d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "card": "24px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "container-max": "1200px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xxl": "48px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Noto Sans"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Noto Sans"],
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-025px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-4 max-w-container-max mx-auto bg-surface">
+<div class="flex items-center gap-4 flex-1">
+<button class="hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full h-12 pl-12 pr-4 bg-surface-container-low border-none rounded-full focus:ring-2 focus:ring-primary text-body-md" placeholder="Search ReUse Hub..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2 ml-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile space-y-8 mt-4">
+<!-- Categories Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Categories</h2>
+</div>
+<div class="flex overflow-x-auto gap-4 hide-scrollbar pb-2">
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="chair">chair</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Chairs</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="table_restaurant">table_restaurant</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Tables</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="weekend">weekend</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Sofas</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="shelves">shelves</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Storage</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="light">light</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Lighting</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="bed">bed</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Beds</span>
+</button>
+</div>
+</section>
+<!-- Featured Furniture -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Featured Finds</h2>
+<button class="text-primary font-label-lg text-label-lg">View All</button>
+</div>
+<div class="relative overflow-hidden rounded-[24px] bg-surface-container shadow-lg group">
+<div class="aspect-[16/9] w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A luxurious, mid-century modern velvet sofa in deep emerald green, positioned in a bright, sun-drenched minimalist living room with white oak floors. The lighting is soft and natural, emphasizing the rich texture of the fabric and the clean lines of the wooden legs. The overall aesthetic is high-end, sustainable luxury, with a focus on premium furniture curation in a gallery-like setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDg4AyO7zgLgUhwRYTQiEZRiB5xXEiRmfoFZc94KIHKbvpP-Ak1A9isrKC_gveq6lfkYxruoAAKtnjpDNYQ8Zt2rwCtRGSHCHbeg9Iix3nmwzVwBQAkgBYws8BoT5lAdLSYlPKGZsas7LhjpFpaZAWFwhm_lWSqWPn8GT5mI1q57FXrJZDXTQjdNdNGjU_u72z4Exy4lTqL3_ZVrAJe7baet_qgKEl6gcBHyGNt48IelgRY5MMPbDHk7A')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6 w-full text-white">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Premium Selection</span>
+<div class="flex items-center bg-white/20 backdrop-blur-md rounded-full px-2 py-0.5 text-xs">
+<span class="material-symbols-outlined text-yellow-400 text-sm mr-1" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                            4.9
+                        </div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Restored 1960s Velvet Sofa</h3>
+<div class="flex justify-between items-end">
+<p class="text-white/90 font-body-lg text-body-lg">Curated by Estate Loft</p>
+<span class="text-primary-fixed font-title-lg text-title-lg">$1,250</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Nearby Furniture -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Available Nearby</h2>
+<div class="flex items-center text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="location_on">location_on</span>
+                    Austin, TX
+                </div>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface rounded-[24px] shadow-sm hover:shadow-md transition-shadow flex flex-col overflow-hidden border border-outline-variant/30 group">
+<div class="relative aspect-square">
+<img class="object-cover w-full h-full" data-alt="A minimalist solid oak dining chair with a curved backrest and a woven paper cord seat, shown against a neutral beige wall with soft side lighting. The chair is presented in a professional studio setting that emphasizes the organic wood grain and high-quality craftsmanship. The lighting is warm and inviting, fitting a clean, high-end sustainable design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5GJQtAHy85iILiFFvOHABnK14CehaHSV9bq05Q4MQTV1gXGtC94IeQJLoLlTCpsS7KNfWK4jsoXCzOvWuxAXmDTGu04pB3FTyPY7gUUxqPeQmq8vY0zUMukq0Z03nXFlaur76Yi5CvWinEYIZ0c_iQspTtoN_KApJVXOIX61hnlIpeFXVAoQrscitOYxsb5W_Hm8Y2t69mMo1sJN0RrceMqqDb9hF1tyZmguINYnY2ltKiKun9UG_1w"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full glass-effect flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="favorite">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 flex items-center gap-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-primary text-xs" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[10px] font-bold text-on-surface">VERIFIED</span>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-title-lg text-body-lg truncate text-on-surface">Oak Dining Chair</h4>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-xs" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold ml-0.5">4.8</span>
+</div>
+</div>
+<div class="flex items-center text-on-surface-variant text-label-md mb-2">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="near_me">near_me</span>
+                            0.8 miles away
+                        </div>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-primary font-title-lg">$85</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface rounded-[24px] shadow-sm hover:shadow-md transition-shadow flex flex-col overflow-hidden border border-outline-variant/30 group">
+<div class="relative aspect-square">
+<img class="object-cover w-full h-full" data-alt="A sleek black powder-coated steel bookshelf with five asymmetrical tiers, decorated with several architectural books and a single small succulent plant. The photo is taken in a modern industrial loft with large windows and soft daylight reflecting off the metal. The style is contemporary and professional, reflecting a premium second-hand market aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8h7PDJP9P9-1Qzh8ou75F2CKYhXiEqPyRn9gVPtgur2iHWenFoGba6elhXcXuVynbwtcB4pKBbMcpPpKEQbnOhfnFMNgrS3aH0ZItJxYfKPY3qM7EikfrXjgDPtMKczf3B3-ZpOhpc4YC351xW78Ux3RS37aWAYrixZ44ofQ6po8atYThJ4x2q__jK9kLxznFwUsdZgJ_CAx4HD8ioZ5szB4qNuAkP9OZOkxU6O7acS4L-Kszv6aPCw"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full glass-effect flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-xl" data-icon="favorite">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 flex items-center gap-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-primary text-xs" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[10px] font-bold text-on-surface">VERIFIED</span>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-title-lg text-body-lg truncate text-on-surface">Steel Bookshelf</h4>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-xs" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold ml-0.5">4.5</span>
+</div>
+</div>
+<div class="flex items-center text-on-surface-variant text-label-md mb-2">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="near_me">near_me</span>
+                            1.2 miles away
+                        </div>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-primary font-title-lg">$120</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface rounded-[24px] shadow-sm hover:shadow-md transition-shadow flex flex-col overflow-hidden border border-outline-variant/30 group">
+<div class="relative aspect-square">
+<img class="object-cover w-full h-full" data-alt="A round solid walnut coffee table with a polished finish and three tapered legs, standing on a textured light gray rug in a modern apartment. The lighting is diffused and professional, highlighting the circular grain of the wood. The overall mood is sophisticated and warm, showcasing high-quality sustainable furniture in a contemporary living space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPtUgP6VYQg-MwJ8_XsCjHt6jDKiZ9JFSijUrDnamLy4fxQz1byHXqPFTFNH_npJMYV9-H-7eP7czibBCwY5mTabx-7VHZISdXlD22MVYBCpaMYjEz4vymHfKNqBgShi3kk594nAMyh1aBrbzNsBeFn3k7pnMarHddbrEd4Es9n3et3aXOoEc55zFmf0IYjX3bGTppaF4fsqAaDKT48X7BzcrVcPqHRkHFxalJaZkFlSBoAgWzFiJENg"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full glass-effect flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-title-lg text-body-lg truncate text-on-surface">Walnut Coffee Table</h4>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-xs" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold ml-0.5">4.7</span>
+</div>
+</div>
+<div class="flex items-center text-on-surface-variant text-label-md mb-2">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="near_me">near_me</span>
+                            2.5 miles away
+                        </div>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-primary font-title-lg">$210</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface rounded-[24px] shadow-sm hover:shadow-md transition-shadow flex flex-col overflow-hidden border border-outline-variant/30 group">
+<div class="relative aspect-square">
+<img class="object-cover w-full h-full" data-alt="An industrial-style floor lamp with a matte black metal frame and a warm-toned Edison bulb, positioned next to a minimalist leather armchair. The setting is a cozy urban study with soft ambient evening light. The photography is professional with a shallow depth of field, focusing on the vintage aesthetic of the bulb and the sleek metal lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRo601iSEI4NRkANy__OHFyK7SWEh0Gcu2fX3l3Hx8IaUcxoZBbUpptWxmZ3iaCAAMqAyx09R4ahj57pmALqP2ptPu9xTjCmryovMsz-7r6KyJbK5faxWTUUID5x24BWICCfsom7dSqx1W48Mzwx2zUNbNDwcKd2BUdO9PPFyuWsgRh_E8b9CjGLiXYd4d6f4Iqv-WbjIX6lakeL_46qSA7Q0M8u6GixXVzd1ifsDVTTQ4LklOQegELg"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full glass-effect flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-title-lg text-body-lg truncate text-on-surface">Industrial Floor Lamp</h4>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-xs" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold ml-0.5">4.9</span>
+</div>
+</div>
+<div class="flex items-center text-on-surface-variant text-label-md mb-2">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="near_me">near_me</span>
+                            3.1 miles away
+                        </div>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-primary font-title-lg">$45</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-secondary rounded-full flex items-center justify-center text-white shadow-lg active:scale-95 transition-all z-40 hover:bg-primary">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-container-low shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container dark:bg-primary-container dark:text-on-primary-container rounded-full px-4 py-1 Active: scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 transition-colors Active: scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-label-md font-label-md">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 transition-colors Active: scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="text-label-md font-label-md">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 transition-colors Active: scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="text-label-md font-label-md">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 transition-colors Active: scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple scroll interaction for header
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                header.classList.add('shadow-md', 'bg-white/90', 'backdrop-blur-md');
+            } else {
+                header.classList.remove('shadow-md', 'bg-white/90', 'backdrop-blur-md');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Add micro-interaction for cards
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.1s ease';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+<script src="assets/nav.js"></script></body></html>

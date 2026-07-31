@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Listings | ReUse Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#a3f69c",
+                    "inverse-surface": "#303031",
+                    "on-primary-fixed-variant": "#005312",
+                    "on-secondary-fixed-variant": "#005318",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#2e7d32",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#acf4a4",
+                    "on-secondary-container": "#19722b",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e3e2e2",
+                    "on-tertiary-container": "#c8ffbf",
+                    "on-secondary-fixed": "#002105",
+                    "surface": "#fbf9f9",
+                    "tertiary": "#1f6223",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#002203",
+                    "inverse-on-surface": "#f2f0f0",
+                    "outline-variant": "#bfcaba",
+                    "primary-fixed-dim": "#88d982",
+                    "secondary": "#126d27",
+                    "on-background": "#1b1c1c",
+                    "tertiary-fixed-dim": "#91d78a",
+                    "surface-dim": "#dbdad9",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#fbf9f9",
+                    "surface-tint": "#1b6d24",
+                    "secondary-fixed": "#9ff79f",
+                    "tertiary-container": "#3a7b39",
+                    "surface-container": "#efeded",
+                    "surface-container-highest": "#e3e2e2",
+                    "on-surface": "#1b1c1c",
+                    "secondary-container": "#9cf49c",
+                    "outline": "#707a6c",
+                    "surface-container-low": "#f5f3f3",
+                    "on-primary-container": "#cbffc2",
+                    "inverse-primary": "#88d982",
+                    "secondary-fixed-dim": "#83da85",
+                    "primary": "#0d631b",
+                    "surface-container-high": "#e9e8e7",
+                    "on-tertiary-fixed-variant": "#0c5216",
+                    "surface-bright": "#fbf9f9",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#002204",
+                    "on-surface-variant": "#40493d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "container-max": "1200px",
+                    "sm": "12px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "xxl": "48px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-md": ["Noto Sans"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Noto Sans"],
+                    "title-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #0d631b;
+            border-radius: 99px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-4 max-w-container-max mx-auto bg-surface">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="text-headline-md-mobile font-headline-md-mobile font-bold text-primary">ReUse Hub</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:opacity-80 transition-opacity relative">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile pb-32">
+<!-- Header Section -->
+<section class="py-lg">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">My Listings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage the items you're sharing with the community.</p>
+</div>
+</section>
+<!-- Tabbed Navigation -->
+<div class="flex border-b border-outline-variant mb-lg relative">
+<button class="flex-1 py-4 font-label-lg text-label-lg text-primary font-bold relative" id="tab-active" onclick="switchTab('active')">
+                Active (3)
+                <div class="active-tab-indicator" id="indicator-active"></div>
+</button>
+<button class="flex-1 py-4 font-label-lg text-label-lg text-on-surface-variant" id="tab-past" onclick="switchTab('past')">
+                Past (12)
+                <div class="active-tab-indicator hidden" id="indicator-past"></div>
+</button>
+</div>
+<!-- Active Listings Content -->
+<div class="space-y-md" id="content-active">
+<!-- Featured Request Highlight Card -->
+<div class="bg-primary-container/10 border border-primary-container/20 rounded-xl p-md flex flex-col md:flex-row gap-md items-start md:items-center justify-between shadow-sm">
+<div class="flex gap-md items-center">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">priority_high</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface">New Borrow Request</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Someone wants to borrow your <b>Mid-Century Modern Sideboard</b>.</p>
+</div>
+</div>
+<button class="w-full md:w-auto bg-primary text-on-primary font-label-lg text-label-lg py-3 px-lg rounded-full hover:shadow-lg transition-all active:scale-95">
+                    View Request
+                </button>
+</div>
+<!-- Listings Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter mt-lg">
+<!-- Listing Card 1: Pending Request -->
+<div class="bg-surface-container-low rounded-[24px] overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow group">
+<div class="relative h-56 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A premium photograph of a polished mid-century modern wooden sideboard with tapered legs, styled with a small ceramic vase and a green plant in a minimalist, sun-drenched room with white walls and light hardwood floors. The lighting is soft and airy, emphasizing the natural wood grain and high-end craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0226YWbXSbK2nSq6V6h_GkxvrAB0p6xbXCWXBOz7GLAyCe8or_QilfhGddYCHnYfA66Qus-xQYc1qCjSgq8M_9HZNoH_DErETCnRRcjE4OV6aTkTg6a-pL72kbgHXjJMgstuMU6AhP-D49Wdb4BH_qAyOo6BbPLx0KFuEcO2dXYueCRyNNVML9GluKYtivyxLVGgcrszm2TAIuwjbQ-wZjVBqFkDl2XrgsDxmkmDRd3_nY4qs5T4hvA"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-md text-label-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">pending_actions</span>
+                            Pending Request
+                        </div>
+</div>
+<div class="p-lg flex flex-col flex-1">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-title-lg text-title-lg text-on-surface">Mid-Century Sideboard</h3>
+<span class="font-title-lg text-title-lg text-primary">$0 (Donation)</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-lg">A beautiful teak sideboard in excellent condition. Perfect for a living room or office space.</p>
+<div class="mt-auto pt-md flex gap-2 border-t border-outline-variant/30">
+<button class="flex-1 border border-outline text-on-surface font-label-lg text-label-lg py-2 rounded-full hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">edit</span> Edit
+                            </button>
+<button class="flex-1 border border-outline text-on-surface font-label-lg text-label-lg py-2 rounded-full hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">delete</span> Remove
+                            </button>
+</div>
+</div>
+</div>
+<!-- Listing Card 2: Currently Borrowed -->
+<div class="bg-surface-container-low rounded-[24px] overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow group">
+<div class="relative h-56 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Professional studio shot of a curved velvet emerald green armchair with brass legs, set against a warm beige background with dramatic shadows. The texture of the velvet is rich and inviting, reflecting a luxury sustainable lifestyle aesthetic with high-key professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJHl4EcdSopjtoNPEr8bzTTlRS4pxIR3D_w19fyJF_dW5IRdxiUq7VSpXJQYo_g9AQzi3XjQRhzvWKWAXhUHtqcXLWTwfkvPGf9ne9yv_Ub5RP9lX4BqL9T-u9oKf8_uR0-xb5qpxR-cd3nf0Y4UXS-WBtMZ8a5aLgFRFHBLc-TJxZwfZBwxoTGB6F07Rou1UzyMaDh0XV2RHHjqGq9oQBo3FcvGt86XcaY-BTo2B1bVIUugJJQjeeIg"/>
+<div class="absolute top-4 left-4 bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full font-label-md text-label-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">handshake</span>
+                            Borrowed
+                        </div>
+</div>
+<div class="p-lg flex flex-col flex-1">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-title-lg text-title-lg text-on-surface">Velvet Emerald Armchair</h3>
+<span class="font-title-lg text-title-lg text-primary">$15/mo</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-lg">Lent to Sarah J. until Oct 24th. Verified lender with 4.9 rating.</p>
+<div class="mt-auto pt-md flex flex-col gap-2 border-t border-outline-variant/30">
+<button onclick="window.location.href='chat.html'" class="w-full bg-secondary text-on-secondary font-label-lg text-label-lg py-3 rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">chat</span> Message Borrower
+                            </button>
+</div>
+</div>
+</div>
+<!-- Listing Card 3: Active -->
+<div class="bg-surface-container-low rounded-[24px] overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow group">
+<div class="relative h-56 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist solid oak dining table with clean lines and natural finish, captured in a bright Scandinavian-style dining area. The scene includes large windows letting in soft daylight, casting subtle shadows on the light-colored rug beneath. The aesthetic is clean, sustainable, and high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi0EUsGtzxtTaSek9HUkvOZNUsOvgforx9aWY5GWqevKZeOEpiV5YsvZSa3qF7VCwS383YjCjstq4-uIpUiVf--Y5RBEdxzCHIcgN2u0ePjLmCCzUF98MjARWiJSseVtbRFZzF1gWSmQ46zjKE_zqcvc2C0GyFXT2ZtmghbGAJkhM5ghRjRR7praLr4Fh0cESg37B9oGOyLIZNAUWSRCPKDxQmPBVzVCDdmE_CPDlUapAsX4EvtXumvg"/>
+<div class="absolute top-4 left-4 bg-primary-fixed text-on-primary-fixed-variant px-3 py-1 rounded-full font-label-md text-label-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                            Active
+                        </div>
+</div>
+<div class="p-lg flex flex-col flex-1">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-title-lg text-title-lg text-on-surface">Oak Dining Table</h3>
+<span class="font-title-lg text-title-lg text-primary">$20/mo</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-lg">Spacious 6-seater oak table. Ideal for family dinners or as a large work desk.</p>
+<div class="mt-auto pt-md flex gap-2 border-t border-outline-variant/30">
+<button class="flex-1 border border-outline text-on-surface font-label-lg text-label-lg py-2 rounded-full hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">edit</span> Edit
+                            </button>
+<button class="flex-1 border border-outline text-on-surface font-label-lg text-label-lg py-2 rounded-full hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">delete</span> Remove
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Past Listings Content (Hidden by Default) -->
+<div class="hidden" id="content-past">
+<div class="flex flex-col items-center justify-center py-24 text-center space-y-4">
+<div class="w-20 h-20 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[40px] text-on-surface-variant">history</span>
+</div>
+<h3 class="font-title-lg text-title-lg">Past Listings</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mx-auto">Your history of donated and lent items will appear here after the listings expire or are completed.</p>
+<button class="text-primary font-label-lg text-label-lg mt-4" onclick="switchTab('active')">Back to active listings</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface shadow-[0_-4px_12px_rgba(0,0,0,0.04)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors rounded-full" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors rounded-full" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-label-md font-label-md">Search</span>
+</a>
+<button class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-full w-14 h-14 -mt-10 shadow-lg active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors rounded-full" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-label-md font-label-md">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function switchTab(tab) {
+            const activeContent = document.getElementById('content-active');
+            const pastContent = document.getElementById('content-past');
+            const activeTab = document.getElementById('tab-active');
+            const pastTab = document.getElementById('tab-past');
+            const activeIndicator = document.getElementById('indicator-active');
+            const pastIndicator = document.getElementById('indicator-past');
+
+            if (tab === 'active') {
+                activeContent.classList.remove('hidden');
+                pastContent.classList.add('hidden');
+                
+                activeTab.classList.add('text-primary', 'font-bold');
+                activeTab.classList.remove('text-on-surface-variant');
+                pastTab.classList.add('text-on-surface-variant');
+                pastTab.classList.remove('text-primary', 'font-bold');
+
+                activeIndicator.classList.remove('hidden');
+                pastIndicator.classList.add('hidden');
+            } else {
+                activeContent.classList.add('hidden');
+                pastContent.classList.remove('hidden');
+                
+                pastTab.classList.add('text-primary', 'font-bold');
+                pastTab.classList.remove('text-on-surface-variant');
+                activeTab.classList.add('text-on-surface-variant');
+                activeTab.classList.remove('text-primary', 'font-bold');
+
+                pastIndicator.classList.remove('hidden');
+                activeIndicator.classList.add('hidden');
+            }
+        }
+    </script>
+<script src="assets/nav.js"></script></body></html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReUse Hub - Favorites</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .filled-icon {
+      font-variation-settings: 'FILL' 1;
+    }
+    body {
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #bfcaba;
+      border-radius: 10px;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#a3f69c",
+            "inverse-surface": "#303031",
+            "on-primary-fixed-variant": "#005312",
+            "on-secondary-fixed-variant": "#005318",
+            "on-primary": "#ffffff",
+            "primary-container": "#2e7d32",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#acf4a4",
+            "on-secondary-container": "#19722b",
+            "on-error": "#ffffff",
+            "surface-variant": "#e3e2e2",
+            "on-tertiary-container": "#c8ffbf",
+            "on-secondary-fixed": "#002105",
+            "surface": "#fbf9f9",
+            "tertiary": "#1f6223",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#002203",
+            "inverse-on-surface": "#f2f0f0",
+            "outline-variant": "#bfcaba",
+            "primary-fixed-dim": "#88d982",
+            "secondary": "#126d27",
+            "on-background": "#1b1c1c",
+            "tertiary-fixed-dim": "#91d78a",
+            "surface-dim": "#dbdad9",
+            "surface-container-lowest": "#ffffff",
+            "background": "#fbf9f9",
+            "surface-tint": "#1b6d24",
+            "secondary-fixed": "#9ff79f",
+            "tertiary-container": "#3a7b39",
+            "surface-container": "#efeded",
+            "surface-container-highest": "#e3e2e2",
+            "on-surface": "#1b1c1c",
+            "secondary-container": "#9cf49c",
+            "outline": "#707a6c",
+            "surface-container-low": "#f5f3f3",
+            "on-primary-container": "#cbffc2",
+            "inverse-primary": "#88d982",
+            "secondary-fixed-dim": "#83da85",
+            "primary": "#0d631b",
+            "surface-container-high": "#e9e8e7",
+            "on-tertiary-fixed-variant": "#0c5216",
+            "surface-bright": "#fbf9f9",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#002204",
+            "on-surface-variant": "#40493d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-desktop": "32px",
+            "base": "8px",
+            "xs": "4px",
+            "container-max": "1200px",
+            "sm": "12px",
+            "lg": "24px",
+            "gutter": "16px",
+            "margin-mobile": "16px",
+            "xl": "32px",
+            "md": "16px",
+            "xxl": "48px"
+          },
+          "fontFamily": {
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Noto Sans"],
+            "body-md": ["Inter"],
+            "label-lg": ["Noto Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+            "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+            "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<nav class="sticky top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-4 max-w-container-max mx-auto bg-surface dark:bg-surface-dim">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity" data-icon="menu">menu</button>
+<h1 class="text-headline-md-mobile font-headline-md-mobile font-bold text-primary dark:text-inverse-primary">ReUse Hub</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity" data-icon="notifications">notifications</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a smiling, stylish person in a minimalist designer studio. The lighting is soft and natural, emphasizing a high-end, editorial look. The background features neutral tones and high-quality wooden textures, aligning with the sustainable luxury furniture brand's aesthetic. High contrast and clean composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQbf6ODEKAHtgv1hHablf0jekcoSMwcEFa8BaYsriwtvTsVvl99a7gM9B8wi6LuY4nLeSWyJKXg6Xqm-8dt3JCZiq16tVGsgmmgvBxuR9adQnGZPV-G9_kNozTrH7boFPZZz-SlYw_WV62tEB4K54qQ4GzwZfJQHzc4VGdf73-n9aPdfseGqFf9jX8PUxtirAFCJgG3R5g3oH0koBZyP7biZVnVaYITnKv47rKDzQj6piuQsotRQDhFw"/>
+</div>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 mb-24">
+<!-- Section Header -->
+<header class="mb-10">
+<div class="flex items-center gap-2 mb-2 text-primary font-label-lg text-label-lg">
+<span class="material-symbols-outlined filled-icon text-[18px]">favorite</span>
+<span>My Saved Items</span>
+</div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Your Favorites</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-2xl">A curated collection of sustainable second-hand furniture you've saved for your future home. High-quality pieces awaiting their next chapter.</p>
+</header>
+<!-- Filters & Stats (Contextual Bento Item) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-12">
+<div class="md:col-span-3 flex flex-wrap gap-3">
+<button class="px-6 py-2 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md transition-all active:scale-95">All Items (8)</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant/50 transition-all active:scale-95 border border-outline-variant/30">Seating</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant/50 transition-all active:scale-95 border border-outline-variant/30">Tables</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant/50 transition-all active:scale-95 border border-outline-variant/30">Decor</button>
+</div>
+<div class="flex items-center justify-end">
+<button class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+          Sort by Recent
+        </button>
+</div>
+</div>
+<!-- Favorites Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter" id="favorites-grid">
+<!-- Card 1 -->
+<div class="group relative bg-surface-container-low rounded-[24px] overflow-hidden transition-all hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] border border-transparent hover:border-outline-variant/20">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A vintage mid-century modern teak sideboard in a bright, sun-drenched loft. The furniture piece shows exquisite wood grain and craftsmanship. The setting is clean with white walls and a large monstera plant nearby. Aesthetic is high-end minimalism with a warm, sustainable feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGuqB2tHpE7lZRdjrakwKc7s8Xtk5KCyKMcTHTduYPIHXOSaLijNPRHRifPRJQ-yAu4in7LZlDLvAGIv0sifabQGFia_bPw2mKAXo6I2stznvdVN59HuCH5DExvorJdaEA5EfMrBQAmhN_GnDchzAMzXsQ7sby7qMJX6V_eVxKXGK6U5oL3jd9qGba1EYBcsi-26XdHfbJjw3XXfCwM-mjGMN9wW_vZQY6uw-Qhid7C0eJatqaK3aloA"/>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-primary shadow-sm hover:bg-white transition-colors active:scale-90">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<span class="px-3 py-1 rounded-full bg-primary/90 text-white text-label-md font-label-md backdrop-blur-sm">Verified</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-title-lg text-title-lg text-on-surface truncate pr-2">Teak Sideboard</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px] filled-icon">star</span>
+<span class="font-label-md text-label-md">4.9</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Mid-century, Excellent condition</p>
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg text-primary">$450</span>
+<button class="p-2 rounded-full bg-primary text-white hover:bg-primary-container transition-colors active:scale-95">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative bg-surface-container-low rounded-[24px] overflow-hidden transition-all hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] border border-transparent hover:border-outline-variant/20">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An iconic Wishbone chair in light oak, positioned against a minimalist white wall with soft morning shadows. The focus is on the woven seat and elegant curved backrest. The image captures a premium, airy gallery feel, highlighting the chair's sustainable and timeless design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGjFH9USeMY2x8j-_4eUqs5M8Tbzjoe2ZzztIv8HDLyg7eTz7AobMhDhJYbz1JT6VRBh8UWOQOvKaD5rGyGWexLovdKmJb4kSV6PKVrzd34i9knY82VMufucUcqTqWVl2mX8M2zPVHk4RfcclgwqZtrC2yAFqwjmczHAEWhYko3mTnhIae5sz-QG3agw1vIoGYA5YWcm20X-CqIw1-7KzrEqb6YUt7jjMrug09PknFpSph3J-vaz8Vuw"/>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-primary shadow-sm hover:bg-white transition-colors active:scale-90">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-title-lg text-title-lg text-on-surface truncate pr-2">Wishbone Chair</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px] filled-icon">star</span>
+<span class="font-label-md text-label-md">4.8</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Authentic wood, Natural finish</p>
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg text-primary">$220</span>
+<button class="p-2 rounded-full bg-primary text-white hover:bg-primary-container transition-colors active:scale-95">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative bg-surface-container-low rounded-[24px] overflow-hidden transition-all hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] border border-transparent hover:border-outline-variant/20">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A large, modular velvet sofa in deep forest green, styled with textured cushions. The setting is a spacious modern living room with large windows and hardwood floors. The lighting is sophisticated and warm, showcasing the high-end fabric and premium quality of the second-hand piece." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkon656igsDvZVTtQlxrI9ZWbDvobbj2BhTQgQ9ERi8UQVTXR7hRKy0rPF3bhvur4WKNC_OE7jPsdaHLP2JgCUqwYFbGrc1Shb29PUHH1dtX9j1LNSvIglz2iKq2IXz-7pHSX3bw_ZVQ-dSGCoE_8VKWsHTbAnp0Zcxdc2TQ-7GMQSZzh_aATQwq-FBPDHch4_-NWBMUfqaA480kKBefagrVNWLSwsBylcugiHXJ5CpOl5SsGkyPxazw"/>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-primary shadow-sm hover:bg-white transition-colors active:scale-90">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-title-lg text-title-lg text-on-surface truncate pr-2">Modular Velvet Sofa</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px] filled-icon">star</span>
+<span class="font-label-md text-label-md">5.0</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Forest Green, 3-Piece Set</p>
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg text-primary">$1,200</span>
+<button class="p-2 rounded-full bg-primary text-white hover:bg-primary-container transition-colors active:scale-95">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative bg-surface-container-low rounded-[24px] overflow-hidden transition-all hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] border border-transparent hover:border-outline-variant/20">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist marble top coffee table with black steel legs, featured in a sleek contemporary interior. The tabletop reflects soft overhead light. The overall mood is professional, sophisticated, and premium, emphasizing clean lines and high-quality sustainable sourcing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoceWhi1Od2m0CLLRBzT99CdkktUwhLFmADcXaog7ncLORq4laS1gkVihMrmzz_fTTh-UoVilrbPwQAaNgKUvI5OnR7xUIquxZraCsqOTV2bZjbOf3VK4O99Vg9JNkAueHOxQg9B6Rh4QP2RWKJSOxppnHiz1a2StZpKV7zRX05Ay4nkID9hxYFj-U74iXDkPtpWcnDWDfZwteHKlz92TIEGocQvEBFhZB85lSzAb8sQWLOai6Jc6MOw"/>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-primary shadow-sm hover:bg-white transition-colors active:scale-90">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-title-lg text-title-lg text-on-surface truncate pr-2">Marble Coffee Table</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px] filled-icon">star</span>
+<span class="font-label-md text-label-md">4.7</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Carrara marble, Steel base</p>
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg text-primary">$380</span>
+<button class="p-2 rounded-full bg-primary text-white hover:bg-primary-container transition-colors active:scale-95">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden by default, shown via JS if grid cleared) -->
+<div class="hidden flex-col items-center justify-center py-24 text-center" id="empty-state">
+<div class="w-24 h-24 rounded-full bg-surface-container-high flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[48px] text-outline">heart_broken</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">No favorites yet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-xs mx-auto">Explore our curated collection of second-hand gems and save your first piece!</p>
+<button class="px-8 py-4 rounded-full bg-primary text-white font-label-lg text-label-lg hover:bg-primary-container transition-all active:scale-95 shadow-lg shadow-primary/20">
+        Explore More
+      </button>
+</div>
+</main>
+<!-- FAB - Contextual for adding new furniture (Usually on home/browse, but kept here for "Add" consistency if mapped) -->
+<!-- Note: JSON says FAB should be suppressed on Details/Profile. I'm keeping it if it's considered a main hub, but will hide it as per instructions for Profile sections -->
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-container-low shadow-[0_-4px_12px_rgba(0,0,0,0.04)] rounded-t-xl md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-label-md font-label-md">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="text-label-md font-label-md">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="text-label-md font-label-md">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container dark:bg-primary-container dark:text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined filled-icon" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+    // Simple micro-interaction for un-favoriting items
+    document.querySelectorAll('.filled-icon').forEach(icon => {
+      if (icon.textContent === 'favorite') {
+        icon.parentElement.addEventListener('click', function(e) {
+          e.preventDefault();
+          const card = this.closest('.group');
+          
+          // Animate out
+          card.style.transform = 'scale(0.9)';
+          card.style.opacity = '0';
+          
+          setTimeout(() => {
+            card.remove();
+            
+            // Check if grid is empty
+            const grid = document.getElementById('favorites-grid');
+            if (grid && grid.children.length === 0) {
+              grid.classList.add('hidden');
+              document.getElementById('empty-state').classList.remove('hidden');
+            }
+          }, 300);
+        });
+      }
+    });
+
+    // Add scale-down animation to all buttons on click
+    document.querySelectorAll('button, a').forEach(el => {
+      el.addEventListener('mousedown', () => el.classList.add('scale-95'));
+      el.addEventListener('mouseup', () => el.classList.remove('scale-95'));
+      el.addEventListener('mouseleave', () => el.classList.remove('scale-95'));
+    });
+  </script>
+<script src="assets/nav.js"></script></body></html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notifications - ReUse Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            view-transition-name: active-tab;
+        }
+        /* Custom scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e3e2e2;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#a3f69c",
+                      "inverse-surface": "#303031",
+                      "on-primary-fixed-variant": "#005312",
+                      "on-secondary-fixed-variant": "#005318",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#2e7d32",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#acf4a4",
+                      "on-secondary-container": "#19722b",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e3e2e2",
+                      "on-tertiary-container": "#c8ffbf",
+                      "on-secondary-fixed": "#002105",
+                      "surface": "#fbf9f9",
+                      "tertiary": "#1f6223",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed": "#002203",
+                      "inverse-on-surface": "#f2f0f0",
+                      "outline-variant": "#bfcaba",
+                      "primary-fixed-dim": "#88d982",
+                      "secondary": "#126d27",
+                      "on-background": "#1b1c1c",
+                      "tertiary-fixed-dim": "#91d78a",
+                      "surface-dim": "#dbdad9",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#fbf9f9",
+                      "surface-tint": "#1b6d24",
+                      "secondary-fixed": "#9ff79f",
+                      "tertiary-container": "#3a7b39",
+                      "surface-container": "#efeded",
+                      "surface-container-highest": "#e3e2e2",
+                      "on-surface": "#1b1c1c",
+                      "secondary-container": "#9cf49c",
+                      "outline": "#707a6c",
+                      "surface-container-low": "#f5f3f3",
+                      "on-primary-container": "#cbffc2",
+                      "inverse-primary": "#88d982",
+                      "secondary-fixed-dim": "#83da85",
+                      "primary": "#0d631b",
+                      "surface-container-high": "#e9e8e7",
+                      "on-tertiary-fixed-variant": "#0c5216",
+                      "surface-bright": "#fbf9f9",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#002204",
+                      "on-surface-variant": "#40493d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "base": "8px",
+                      "xs": "4px",
+                      "container-max": "1200px",
+                      "sm": "12px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "xxl": "48px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "label-md": ["Noto Sans"],
+                      "body-md": ["Inter"],
+                      "label-lg": ["Noto Sans"],
+                      "title-lg": ["Plus Jakarta Sans"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                      "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-4 max-w-container-max mx-auto bg-surface dark:bg-surface-dim">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity" data-icon="menu">menu</button>
+<h1 class="text-headline-md-mobile font-headline-md-mobile font-bold text-primary dark:text-inverse-primary">ReUse Hub</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<button class="material-symbols-outlined text-primary font-bold hover:opacity-80 transition-opacity" data-icon="notifications">notifications</button>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</div>
+</div>
+</header>
+<main class="flex-grow max-w-[800px] mx-auto w-full px-margin-mobile pt-4 pb-24">
+<!-- Section Header -->
+<div class="flex justify-between items-end mb-6">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Notifications</h2>
+<button class="text-primary font-label-lg text-label-lg hover:underline transition-all">Mark all as read</button>
+</div>
+<!-- Tabbed Navigation -->
+<div class="flex space-x-1 p-1 bg-surface-container-low rounded-xl mb-6">
+<button class="flex-1 py-2 text-label-lg font-label-lg rounded-lg transition-all bg-primary-container text-on-primary-container shadow-sm" id="tab-all" onclick="switchTab('all')">
+                All
+            </button>
+<button class="flex-1 py-2 text-label-lg font-label-lg rounded-lg transition-all text-on-surface-variant hover:bg-surface-variant/30" id="tab-messages" onclick="switchTab('messages')">
+                Messages
+            </button>
+<button class="flex-1 py-2 text-label-lg font-label-lg rounded-lg transition-all text-on-surface-variant hover:bg-surface-variant/30" id="tab-updates" onclick="switchTab('updates')">
+                Updates
+            </button>
+</div>
+<!-- Notification List -->
+<div class="space-y-3" id="notification-container">
+<!-- Message Notification -->
+<div class="notification-item message group flex items-start gap-4 p-4 bg-white rounded-2xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-transparent hover:border-primary-fixed transition-all cursor-pointer">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A professional and warm close-up portrait of a woman named Elena with a friendly smile, set against a soft-focus eco-friendly home background with plants. The image is bright, high-key, and follows a clean, minimalist aesthetic with natural lighting and a premium lifestyle feel, emphasizing trust and community." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPmX2DzyfsaIQP_87lNTKGjHp7HLOOv0k5JKwRwB2D5y0GKcrZSWhMgUUoLiG6yQMSktEibVSW9gIrkOq8ovh36X8PIL9IMhwwPddQGvTk89O8OLYVn62QB9YWOrXXwG3g0UEmgZppgXfcs_KD3XYw0a33l2_zS00Wi7UvveD8hsGAg7nQGTEe8WlgKFx-7LZSxPgbQAJpnRlVhGgYkxBJNb0RQ7NHFGji2_tmThcHNkDzaTwYJMhHBw"/>
+<div class="absolute -bottom-1 -right-1 bg-primary border-2 border-white w-4 h-4 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-white" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<p class="font-body-lg text-body-lg text-on-surface"><span class="font-bold">Elena</span> sent you a message</p>
+<span class="w-2.5 h-2.5 bg-primary rounded-full mt-1.5"></span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mt-1 line-clamp-1 italic">"Hi! I'm interested in the wooden chair you listed..."</p>
+<span class="text-label-md font-label-md text-outline mt-2 block">2 mins ago</span>
+</div>
+</div>
+<!-- Update Notification (Borrow Request) -->
+<div class="notification-item update group flex items-start gap-4 p-4 bg-white rounded-2xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-transparent hover:border-primary-fixed transition-all cursor-pointer">
+<div class="shrink-0 w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="chair">chair</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<p class="font-body-lg text-body-lg text-on-surface">New borrow request for your <span class="font-bold">Sofa</span></p>
+<span class="w-2.5 h-2.5 bg-primary rounded-full mt-1.5"></span>
+</div>
+<div class="mt-3 flex gap-2">
+<button class="px-4 py-1.5 bg-primary text-on-primary rounded-full text-label-lg font-label-lg hover:brightness-110 transition-all">Accept</button>
+<button class="px-4 py-1.5 bg-surface-container text-on-surface-variant rounded-full text-label-lg font-label-lg hover:bg-surface-variant/50 transition-all">Decline</button>
+</div>
+<span class="text-label-md font-label-md text-outline mt-3 block">1 hour ago</span>
+</div>
+</div>
+<!-- Update Notification (Pickup Confirmed) -->
+<div class="notification-item update group flex items-start gap-4 p-4 bg-white rounded-2xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-transparent hover:border-primary-fixed transition-all cursor-pointer">
+<div class="shrink-0 w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined" data-icon="local_shipping" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<p class="font-body-lg text-body-lg text-on-surface">Pickup confirmed for <span class="font-bold">tomorrow</span></p>
+<span class="w-2.5 h-2.5 bg-primary rounded-full mt-1.5"></span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mt-1">David will arrive between 10:00 AM - 12:00 PM.</p>
+<span class="text-label-md font-label-md text-outline mt-2 block">4 hours ago</span>
+</div>
+</div>
+<!-- Action Notification (Review) -->
+<div class="notification-item update group flex items-start gap-4 p-4 bg-surface-container-low/50 rounded-2xl border border-transparent hover:border-primary-fixed transition-all cursor-pointer">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover grayscale opacity-80" data-alt="A profile portrait of a middle-aged man named David, featuring a kind expression and neat attire. The background is a clean, modern workshop setting with soft, warm lighting. The aesthetic is professional, high-end, and minimalist, emphasizing the community-driven trust of the ReUse Hub platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq5YM80V5mHO8VGNRZzMidyTC8WNpqXDhzVO9Ml3vKMi4YxrZYv-vV-nUNhbSajiEcDBHAsDNm8vsujNUJQHTu8nVbGSEqJp5XnXuTTCNbKCv49Ef2U0kFRIuk7JGxXI2qSB9IHav3vLD-Jb8vNB1232LPcemBxFi31aO4r_q3pmzzHitJ8L9kLNxJagR-z68LZ3LwX5NqGgjo7DU14GUGNC7lFOBlecbRn5AUeaIH0MTdrv1O2ow_xA"/>
+<div class="absolute -bottom-1 -right-1 bg-tertiary border-2 border-white w-4 h-4 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-white" style="font-variation-settings: 'FILL' 1;">grade</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<p class="font-body-lg text-body-lg text-on-surface-variant italic">Leave a review for <span class="font-bold">David</span></p>
+</div>
+<div class="mt-2 flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" data-icon="star">star</span>
+</div>
+<span class="text-label-md font-label-md text-outline mt-2 block">Yesterday</span>
+</div>
+</div>
+<!-- Empty State Illustration Placeholder (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-20 text-center" id="empty-state">
+<div class="w-48 h-48 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-6xl text-outline-variant" data-icon="notifications_off">notifications_off</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">All caught up!</h3>
+<p class="text-on-surface-variant mt-2">No new notifications in this category.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-container-low shadow-[0_-4px_12px_rgba(0,0,0,0.04)] rounded-t-xl md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-label-md font-label-md">Search</span>
+</a>
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container dark:bg-primary-container dark:text-on-primary-container rounded-full w-12 h-12 shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+<a class="flex flex-col items-center justify-center flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container dark:bg-primary-container dark:text-on-primary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="chat" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="text-label-md font-label-md">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function switchTab(type) {
+            const tabs = ['all', 'messages', 'updates'];
+            const container = document.getElementById('notification-container');
+            const items = container.getElementsByClassName('notification-item');
+            const emptyState = document.getElementById('empty-state');
+            
+            // UI Updates for buttons
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === type) {
+                    btn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                    btn.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant/30');
+                } else {
+                    btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                    btn.classList.add('text-on-surface-variant', 'hover:bg-surface-variant/30');
+                }
+            });
+
+            // Filtering logic
+            let visibleCount = 0;
+            Array.from(items).forEach(item => {
+                if (type === 'all') {
+                    item.style.display = 'flex';
+                    visibleCount++;
+                } else if (type === 'messages' && item.classList.contains('message')) {
+                    item.style.display = 'flex';
+                    visibleCount++;
+                } else if (type === 'updates' && item.classList.contains('update')) {
+                    item.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Empty state handling
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            } else {
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+            }
+        }
+
+        // Simple scale effect on tap for items
+        document.querySelectorAll('.notification-item').forEach(item => {
+            item.addEventListener('mousedown', () => item.style.transform = 'scale(0.98)');
+            item.addEventListener('mouseup', () => item.style.transform = 'scale(1)');
+            item.addEventListener('mouseleave', () => item.style.transform = 'scale(1)');
+        });
+    </script>
+<script src="assets/nav.js"></script></body></html>
